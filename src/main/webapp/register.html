@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Servlet JDBC</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h2>Create New Account</h2>
+            <p class="subtitle">Register to access the system</p>
+
+            <!--
+                Registration Form
+                - Method: POST (for data security)
+                - Action: UserCrudServlet (handles user creation)
+                - Hidden field 'action=create' tells servlet to create user
+            -->
+            <form action="UserCrudServlet" method="post" class="form" id="registerForm">
+                <!-- Hidden action parameter to specify CREATE operation -->
+                <input type="hidden" name="action" value="create">
+
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="Choose a username"
+                           required
+                           minlength="3"
+                           maxlength="50"
+                           pattern="[a-zA-Z0-9_]+"
+                           title="Username can only contain letters, numbers, and underscores">
+                    <span class="hint">3-50 characters, letters, numbers, underscores only</span>
+                    <span class="error-text" id="usernameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Create a password"
+                           required
+                           minlength="4"
+                           maxlength="100">
+                    <span class="hint">Minimum 4 characters</span>
+                    <span class="error-text" id="passwordError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password:</label>
+                    <input type="password"
+                           id="confirmPassword"
+                           name="confirmPassword"
+                           placeholder="Confirm your password"
+                           required>
+                    <span class="error-text" id="confirmPasswordError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email (Optional):</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="your.email@example.com">
+                    <span class="error-text" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success btn-block">Register</button>
+                </div>
+
+                <div class="form-footer">
+                    <p>Already have an account? <a href="login.html">Login here</a></p>
+                    <p><a href="index.html">Back to Home</a></p>
+                </div>
+            </form>
+
+            <!--
+                How Registration Works:
+
+                1. User fills in the form
+                2. Form submits to UserCrudServlet with action=create
+                3. Servlet extracts parameters
+                4. Servlet checks if username already exists
+                5. If unique, creates new User object
+                6. UserDAO.createUser() inserts record:
+                   INSERT INTO login (user_id, user_name, password, email)
+                   VALUES (login_seq.NEXTVAL, ?, ?, ?)
+                7. con.commit() saves the changes
+                8. User redirected to success/error page
+
+                Database Table (from tutorial):
+                CREATE TABLE login (
+                    user_id NUMBER PRIMARY KEY,
+                    user_name VARCHAR2(50) UNIQUE NOT NULL,
+                    password VARCHAR2(100) NOT NULL,
+                    email VARCHAR2(100),
+                    created_date DATE DEFAULT SYSDATE,
+                    is_active CHAR(1) DEFAULT 'Y'
+                );
+            -->
+        </div>
+    </div>
+
+    <script src="js/validation.js"></script>
+    <script>
+        // Client-side password match validation
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            var password = document.getElementById('password').value;
+            var confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                document.getElementById('confirmPasswordError').textContent = 'Passwords do not match!';
+            }
+        });
+    </script>
+</body>
+</html>

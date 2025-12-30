@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Servlet JDBC</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h2>User Login</h2>
+            <p class="subtitle">Enter your credentials to access the system</p>
+
+            <!--
+                Login Form
+                - Method: POST (for security - credentials not visible in URL)
+                - Action: LoginDBServlet (servlet that handles authentication)
+
+                Important:
+                - The 'name' attributes (uname, pass) must match
+                  request.getParameter() calls in the servlet
+            -->
+            <form action="LoginDBServlet" method="post" class="form" id="loginForm">
+
+                <div class="form-group">
+                    <label for="uname">Username:</label>
+                    <input type="text"
+                           id="uname"
+                           name="uname"
+                           placeholder="Enter your username"
+                           required
+                           autocomplete="username">
+                    <span class="error-text" id="unameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="pass">Password:</label>
+                    <input type="password"
+                           id="pass"
+                           name="pass"
+                           placeholder="Enter your password"
+                           required
+                           autocomplete="current-password">
+                    <span class="error-text" id="passError"></span>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </div>
+
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="register.html">Register here</a></p>
+                    <p><a href="index.html">Back to Home</a></p>
+                </div>
+            </form>
+
+            <!--
+                How Login Works (from tutorial):
+
+                1. User enters username and password
+                2. Form submits to LoginDBServlet (POST method)
+                3. Servlet retrieves parameters: request.getParameter("uname")
+                4. Servlet calls ValidateLogin.checkLogin(username, password)
+                5. ValidateLogin queries database:
+                   SELECT password FROM login WHERE user_name = 'username'
+                6. Retrieved password is compared with entered password
+                7. If match: Login Success
+                8. If no match: Invalid Password
+
+                Security Note:
+                - POST method used so credentials don't appear in URL
+                - In production: Always hash passwords!
+            -->
+
+            <div class="info-box">
+                <h4>Test Credentials</h4>
+                <p>Username: <code>user1</code></p>
+                <p>Password: <code>pass1</code></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/validation.js"></script>
+</body>
+</html>

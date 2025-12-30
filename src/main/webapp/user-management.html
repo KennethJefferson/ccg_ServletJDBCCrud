@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Servlet JDBC</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>User Management</h1>
+            <p>CRUD Operations Demo</p>
+        </header>
+
+        <main>
+            <section class="crud-section">
+                <h2>CRUD Operations</h2>
+                <p>
+                    CRUD stands for Create, Read, Update, Delete - the four basic
+                    operations for managing data in a database.
+                </p>
+
+                <div class="crud-grid">
+                    <!-- CREATE -->
+                    <div class="crud-card">
+                        <h3>Create (INSERT)</h3>
+                        <p>Add new users to the database</p>
+                        <pre>
+INSERT INTO login
+(user_id, user_name, password, email)
+VALUES
+(login_seq.NEXTVAL, ?, ?, ?)</pre>
+                        <a href="register.html" class="btn btn-success">Add New User</a>
+                    </div>
+
+                    <!-- READ -->
+                    <div class="crud-card">
+                        <h3>Read (SELECT)</h3>
+                        <p>Retrieve user data from the database</p>
+                        <pre>
+SELECT * FROM login
+
+SELECT password FROM login
+WHERE user_name = ?</pre>
+                        <a href="UserCrudServlet?action=list" class="btn btn-info">View All Users</a>
+                    </div>
+
+                    <!-- UPDATE -->
+                    <div class="crud-card">
+                        <h3>Update (UPDATE)</h3>
+                        <p>Modify existing user records</p>
+                        <pre>
+UPDATE login
+SET password = ?, email = ?
+WHERE user_id = ?</pre>
+                        <a href="UserCrudServlet?action=list" class="btn btn-warning">Edit Users</a>
+                    </div>
+
+                    <!-- DELETE -->
+                    <div class="crud-card">
+                        <h3>Delete (DELETE)</h3>
+                        <p>Remove users from the database</p>
+                        <pre>
+DELETE FROM login
+WHERE user_id = ?</pre>
+                        <a href="UserCrudServlet?action=list" class="btn btn-danger">Manage Users</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sql-reference">
+                <h2>SQL Command Categories</h2>
+
+                <div class="sql-grid">
+                    <div class="sql-card">
+                        <h3>DDL - Data Definition Language</h3>
+                        <p>Commands that define database structure</p>
+                        <ul>
+                            <li><code>CREATE</code> - Create tables/objects</li>
+                            <li><code>ALTER</code> - Modify structure</li>
+                            <li><code>DROP</code> - Delete tables/objects</li>
+                            <li><code>TRUNCATE</code> - Remove all rows</li>
+                        </ul>
+                    </div>
+
+                    <div class="sql-card">
+                        <h3>DML - Data Manipulation Language</h3>
+                        <p>Commands that manipulate data</p>
+                        <ul>
+                            <li><code>SELECT</code> - Query data</li>
+                            <li><code>INSERT</code> - Add new rows</li>
+                            <li><code>UPDATE</code> - Modify rows</li>
+                            <li><code>DELETE</code> - Remove rows</li>
+                        </ul>
+                    </div>
+
+                    <div class="sql-card">
+                        <h3>DCL - Data Control Language</h3>
+                        <p>Commands that control access</p>
+                        <ul>
+                            <li><code>GRANT</code> - Give permissions</li>
+                            <li><code>REVOKE</code> - Remove permissions</li>
+                        </ul>
+                    </div>
+
+                    <div class="sql-card">
+                        <h3>TCL - Transaction Control Language</h3>
+                        <p>Commands that manage transactions</p>
+                        <ul>
+                            <li><code>COMMIT</code> - Save changes</li>
+                            <li><code>ROLLBACK</code> - Undo changes</li>
+                            <li><code>SAVEPOINT</code> - Create checkpoint</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="constraints-reference">
+                <h2>SQL Constraints</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Constraint</th>
+                            <th>Description</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>PRIMARY KEY</code></td>
+                            <td>Unique identifier for each row</td>
+                            <td><code>user_id NUMBER PRIMARY KEY</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>FOREIGN KEY</code></td>
+                            <td>Links to primary key in another table</td>
+                            <td><code>REFERENCES users(user_id)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>UNIQUE</code></td>
+                            <td>All values must be different</td>
+                            <td><code>user_name VARCHAR2(50) UNIQUE</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>NOT NULL</code></td>
+                            <td>Cannot contain NULL values</td>
+                            <td><code>password VARCHAR2(100) NOT NULL</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>CHECK</code></td>
+                            <td>Values must satisfy a condition</td>
+                            <td><code>CHECK (is_active IN ('Y', 'N'))</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>DEFAULT</code></td>
+                            <td>Default value if none provided</td>
+                            <td><code>created_date DATE DEFAULT SYSDATE</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="nav-buttons">
+                    <a href="DisplayUsersServlet" class="btn btn-secondary">Display All Users</a>
+                    <a href="register.html" class="btn btn-success">Add New User</a>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                    <a href="index.html" class="btn">Home</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Java Servlets Tutorial - JDBC Series</p>
+        </footer>
+    </div>
+</body>
+</html>
